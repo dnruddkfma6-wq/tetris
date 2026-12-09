@@ -1,0 +1,6 @@
+{
+  "name": "TETRO 1989 — 레트로 아케이드 테트리스",
+  "description": "1989년 아케이드 CRT와 포켓 LCD 감성을 담은 레트로 테트리스 게임. 7-Bag 회전 시스템, 8비트 칩튠 사운드, 다중 레트로 컬러 모드를 지원합니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

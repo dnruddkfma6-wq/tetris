@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Press Start 2P', monospace;
+    --font-sans: 'IBM Plex Sans KR', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0e1015;
+    color: #e2e8f0;
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-arcade {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-retro-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle authentic CRT scanline overlay */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+  pointer-events: none;
+}
+
+.crt-vignette {
+  box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+/* Tactile arcade bezel shadow */
+.arcade-bezel {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.5),
+    0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.arcade-screen-recess {
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.75),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.keycap {
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+@keyframes retro-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(0, 3px, 0); }
+  50% { transform: translate3d(-2px, -2px, 0); }
+  75% { transform: translate3d(2px, 1px, 0); }
+}
+
+.animate-retro-shake {
+  animation: retro-shake 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-retro-shake {
+    animation: none;
+  }
+}
